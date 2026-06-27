@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WritingCard from '../../components/WritingCard.astro';
+import { getCollection } from 'astro:content';
+
+const escritos = (await getCollection('escritos', ({ data }) => !data.borrador))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+---
+
+<Layout titulo="Escritos">
+  <header class="mb-10">
+    <h1 class="font-serif text-2xl font-semibold mb-2">Escritos</h1>
+    <p class="text-[var(--color-muted)] text-sm max-w-lg">
+      Ensayos y textos largos sobre ciencia, tecnología y lo que cae en el medio.
+    </p>
+  </header>
+
+  <div>
+    {escritos.map((e) => (
+      <WritingCard
+        titulo={e.data.titulo}
+        descripcion={e.data.descripcion}
+        fecha={e.data.fecha}
+        tags={e.data.tags}
+        id={e.id}
+        seccion="escritos"
+      />
+    ))}
+  </div>
+</Layout>

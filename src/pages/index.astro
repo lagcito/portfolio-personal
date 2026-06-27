@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import WritingCard from '../components/WritingCard.astro';
+import { getCollection } from 'astro:content';
+
+const proyectos = (await getCollection('proyectos'))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 3);
+
+const escritos = (await getCollection('escritos', ({ data }) => !data.borrador))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 3);
+
+const notas = (await getCollection('notas'))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 4);
+---
+
+<Layout>
+  <section class="mb-16">
+    <h1 class="font-serif text-3xl font-semibold mb-3 leading-tight">
+      Gonzalo Lopez
+    </h1>
+    <p class="text-[var(--color-muted)] text-base leading-relaxed max-w-xl">
+      Bioquímico y desarrollador web. Trabajo en la intersección entre ciencia y tecnología:
+      construyo herramientas, investigo, y escribo sobre lo que encuentro en el camino.
+    </p>
+  </section>
+
+  <section class="mb-14">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="font-serif font-semibold text-lg">Proyectos</h2>
+      <a href="/proyectos" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+        Ver todos →
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {proyectos.map((p) => (
+        <ProjectCard
+          titulo={p.data.titulo}
+          descripcion={p.data.descripcion}
+          tipo={p.data.tipo}
+          tags={p.data.tags}
+          url={p.data.url}
+          repo={p.data.repo}
+          id={p.id}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="font-serif font-semibold text-lg">Escritos</h2>
+      <a href="/escritos" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+        Ver todos →
+      </a>
+    </div>
+    <div>
+      {escritos.map((e) => (
+        <WritingCard
+          titulo={e.data.titulo}
+          descripcion={e.data.descripcion}
+          fecha={e.data.fecha}
+          tags={e.data.tags}
+          id={e.id}
+          seccion="escritos"
+        />
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="font-serif font-semibold text-lg">Notas</h2>
+      <a href="/notas" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+        Ver todas →
+      </a>
+    </div>
+    <div>
+      {notas.map((n) => (
+        <WritingCard
+          titulo={n.data.titulo}
+          descripcion=""
+          fecha={n.data.fecha}
+          tags={n.data.tags}
+          id={n.id}
+          seccion="notas"
+          estado={n.data.estado}
+        />
+      ))}
+    </div>
+  </section>
+</Layout>

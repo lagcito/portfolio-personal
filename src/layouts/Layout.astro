@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = 'Portfolio personal de Gonzalo Lopez' } = Astro.props;
+const pageTitle = titulo ? `${titulo} — Gonzalo Lopez` : 'Gonzalo Lopez';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={descripcion} />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <header class="border-b border-[var(--color-border)]">
+      <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a
+          href="/"
+          class="font-serif text-base font-semibold tracking-tight hover:text-[var(--color-accent)] transition-colors"
+        >
+          Gonzalo Lopez
+        </a>
+        <ul class="flex gap-6 text-sm text-[var(--color-muted)]">
+          <li>
+            <a href="/proyectos" class="hover:text-[var(--color-text)] transition-colors">
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a href="/escritos" class="hover:text-[var(--color-text)] transition-colors">
+              Escritos
+            </a>
+          </li>
+          <li>
+            <a href="/notas" class="hover:text-[var(--color-text)] transition-colors">
+              Notas
+            </a>
+          </li>
+          <li>
+            <a href="/sobre" class="hover:text-[var(--color-text)] transition-colors">
+              Sobre
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] mt-16">
+      <div class="max-w-4xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-[var(--color-muted)]">
+        <span>Gonzalo Lopez</span>
+        <a
+          href="mailto:gonzalolopezlodi@gmail.com"
+          class="hover:text-[var(--color-text)] transition-colors"
+        >
+          gonzalolopezlodi@gmail.com
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

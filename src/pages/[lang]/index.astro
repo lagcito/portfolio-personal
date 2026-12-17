@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { langs, ui, projects, works, training, areas, type Area, type Lang } from '../../data/content';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: Lang };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const areaKeys = Object.keys(areas) as Area[];
+---
+<Layout lang={lang}>
+  <section class="mb-16">
+    <h1 class="font-serif text-3xl font-semibold mb-2 leading-tight">Gonzalo López Lodi</h1>
+    <p class="text-[var(--color-accent)] text-sm mb-4">{ui.role[lang]}</p>
+    <p class="text-[var(--color-muted)] leading-relaxed max-w-xl">{ui.intro[lang]}</p>
+  </section>
+
+  <section id="software" class="mb-16 scroll-mt-8">
+    <h2 class="font-serif font-semibold text-lg mb-5">{ui.software[lang]}</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => (
+        <a href={`${base}/${lang}/software/${p.slug}/`} class="group block rounded-lg border border-[var(--color-border)] bg-white/60 hover:border-[var(--color-accent)] hover:bg-white transition-all overflow-hidden">
+          <img src={`${base}/img/${p.shots[0].src}`} alt={p.shots[0].alt[lang]} class="w-full aspect-[16/10] object-cover object-top bg-[#0b0d12]" loading="lazy" />
+          <div class="p-5">
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--color-accent-light)] text-[var(--color-accent)]">{p.status[lang]}</span>
+            <h3 class="font-serif font-semibold text-lg mt-3 mb-1 group-hover:text-[var(--color-accent)] transition-colors">{p.name}</h3>
+            <p class="text-sm text-[var(--color-muted)] leading-relaxed">{p.tagline[lang]}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="text-xs text-[var(--color-muted)] mt-4">{ui.closed[lang]}</p>
+  </section>
+
+  <section id="trabajos" class="mb-16 scroll-mt-8">
+    <h2 class="font-serif font-semibold text-lg mb-2">{ui.works[lang]}</h2>
+    <p class="text-sm text-[var(--color-muted)] mb-8">{ui.worksIntro[lang]}</p>
+    {areaKeys.map((k) => {
+      const ws = works.filter((w) => w.area === k).sort((x, y) => y.year - x.year);
+      return (
+        <div class="mb-10">
+          <h3 class="text-xs uppercase tracking-widest text-[var(--color-muted)] mb-2">{areas[k][lang]}</h3>
+          <ul class="divide-y divide-[var(--color-border)]">
+            {ws.map((w) => (
+              <li class="py-4 flex gap-5">
+                <span class="text-sm text-[var(--color-muted)] w-28 shrink-0 pt-0.5">{w.venue} {w.year}</span>
+                <div>
+                  <p class="font-serif leading-snug">{w.title[lang]}</p>
+                  {w.note && <p class="text-sm text-[var(--color-accent)] mt-1">★ {w.note[lang]}</p>}
+                  {w.detail && <p class="text-sm text-[var(--color-muted)] mt-1 leading-relaxed">{w.detail[lang]}</p>}
+                  {w.links && w.links.map((l) => <a href={l.url} target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--color-accent)] underline underline-offset-4 mt-1 mr-3 inline-block">{l.label[lang]}</a>)}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </section>
+
+  <section id="formacion" class="mb-16 scroll-mt-8">
+    <h2 class="font-serif font-semibold text-lg mb-2">{ui.training[lang]}</h2>
+    <p class="text-sm text-[var(--color-muted)] mb-6">{ui.trainingIntro[lang]}</p>
+    <ul class="divide-y divide-[var(--color-border)] mb-10">
+      {training.filter((c) => c.main).map((c) => (
+        <li class="py-3 flex gap-5">
+          <span class="text-sm text-[var(--color-muted)] w-28 shrink-0">{c.year}</span>
+          <div>
+            <p class="font-serif font-semibold leading-snug">{c.title[lang]}</p>
+            <p class="text-sm text-[var(--color-muted)]">{[c.org, c.note?.[lang]].filter(Boolean).join(' · ')}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h3 class="text-sm uppercase tracking-wide text-[var(--color-muted)] mb-3">{ui.trainingMore[lang]}</h3>
+    <ul class="space-y-1.5">
+      {training.filter((c) => !c.main).map((c) => (
+        <li class="flex gap-5 text-sm">
+          <span class="text-[var(--color-muted)] w-28 shrink-0">{c.year}</span>
+          <span>{c.title[lang]} <span class="text-[var(--color-muted)]">· {[c.org, c.note?.[lang]].filter(Boolean).join(' · ')}</span></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contacto" class="scroll-mt-8 max-w-2xl">
+    <h2 class="font-serif font-semibold text-lg mb-3">{ui.about[lang]}</h2>
+    <p class="leading-relaxed mb-4">{ui.aboutText[lang]}</p>
+    <p class="text-sm text-[var(--color-muted)]">
+      <a class="text-[var(--color-accent)] underline underline-offset-4" href="mailto:gonzalolopezlodi@gmail.com">gonzalolopezlodi@gmail.com</a>
+      · <a class="text-[var(--color-accent)] underline underline-offset-4" href="https://linkedin.com/in/gonzalolopezlodi">LinkedIn</a>
+      · {ui.cv[lang]}
+    </p>
+  </section>
+</Layout>

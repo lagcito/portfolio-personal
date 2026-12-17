@@ -1,14 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
 import tailwindcss from '@tailwindcss/vite';
-import mdx from '@astrojs/mdx';
 
-// https://astro.build/config
+// Si más adelante usás un repo "existenciallag.github.io", borrá `base`.
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
-  integrations: [mdx()]
+  site: 'https://existenciallag.github.io',
+  base: '/portfolio-personal',
+  trailingSlash: 'always',
+  vite: { plugins: [tailwindcss()] },
 });

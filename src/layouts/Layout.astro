@@ -1,72 +1,44 @@
 ---
 import '../styles/global.css';
+import { ui, type Lang } from '../data/content';
 
-interface Props {
-  titulo?: string;
-  descripcion?: string;
-}
-
-const { titulo, descripcion = 'Portfolio personal de Gonzalo Lopez' } = Astro.props;
-const pageTitle = titulo ? `${titulo} — Gonzalo Lopez` : 'Gonzalo Lopez';
+interface Props { lang: Lang; title?: string; description?: string; alt?: string }
+const { lang, title, description, alt } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const switchHref = alt ?? `${base}/${other}/`;
+const pageTitle = title ? `${title} — Gonzalo López Lodi` : 'Gonzalo López Lodi';
+const desc = description ?? ui.intro[lang];
 ---
-
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={descripcion} />
+    <meta name="description" content={desc} />
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   </head>
   <body class="flex flex-col min-h-screen">
     <header class="border-b border-[var(--color-border)]">
       <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a
-          href="/"
-          class="font-serif text-base font-semibold tracking-tight hover:text-[var(--color-accent)] transition-colors"
-        >
-          Gonzalo Lopez
+        <a href={`${base}/${lang}/`} class="font-serif text-base font-semibold hover:text-[var(--color-accent)] transition-colors">
+          Gonzalo López Lodi
         </a>
-        <ul class="flex gap-6 text-sm text-[var(--color-muted)]">
-          <li>
-            <a href="/proyectos" class="hover:text-[var(--color-text)] transition-colors">
-              Proyectos
-            </a>
-          </li>
-          <li>
-            <a href="/escritos" class="hover:text-[var(--color-text)] transition-colors">
-              Escritos
-            </a>
-          </li>
-          <li>
-            <a href="/notas" class="hover:text-[var(--color-text)] transition-colors">
-              Notas
-            </a>
-          </li>
-          <li>
-            <a href="/sobre" class="hover:text-[var(--color-text)] transition-colors">
-              Sobre
-            </a>
-          </li>
+        <ul class="flex gap-6 text-sm text-[var(--color-muted)] items-center">
+          <li><a href={`${base}/${lang}/#software`} class="hover:text-[var(--color-text)]">{ui.software[lang]}</a></li>
+          <li><a href={`${base}/${lang}/#trabajos`} class="hover:text-[var(--color-text)]">{ui.works[lang]}</a></li>
+          <li><a href={`${base}/${lang}/#formacion`} class="hover:text-[var(--color-text)]">{ui.training[lang]}</a></li>
+          <li><a href={`${base}/${lang}/#contacto`} class="hover:text-[var(--color-text)]">{ui.contact[lang]}</a></li>
+          <li><a href={switchHref} class="uppercase text-xs border border-[var(--color-border)] rounded px-2 py-0.5 hover:border-[var(--color-accent)]">{other}</a></li>
         </ul>
       </nav>
     </header>
-
-    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-12">
-      <slot />
-    </main>
-
+    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-12"><slot /></main>
     <footer class="border-t border-[var(--color-border)] mt-16">
       <div class="max-w-4xl mx-auto px-6 py-6 flex items-center justify-between text-xs text-[var(--color-muted)]">
-        <span>Gonzalo Lopez</span>
-        <a
-          href="mailto:gonzalolopezlodi@gmail.com"
-          class="hover:text-[var(--color-text)] transition-colors"
-        >
-          gonzalolopezlodi@gmail.com
-        </a>
+        <span>© Gonzalo López Lodi</span>
+        <a href="mailto:gonzalolopezlodi@gmail.com" class="hover:text-[var(--color-text)]">gonzalolopezlodi@gmail.com</a>
       </div>
     </footer>
   </body>

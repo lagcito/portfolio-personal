@@ -1,0 +1,39 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { langs, ui, projects, type Lang } from '../../../data/content';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => projects.map((p) => ({ params: { lang, slug: p.slug }, props: { lang, p } })));
+}
+const { lang, p } = Astro.props as { lang: Lang; p: (typeof projects)[number] };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other = lang === 'es' ? 'en' : 'es';
+---
+<Layout lang={lang} title={p.name} description={p.tagline[lang]} alt={`${base}/${other}/software/${p.slug}/`}>
+  <a href={`${base}/${lang}/#software`} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-text)]">{ui.back[lang]}</a>
+  <header class="mt-6 mb-8">
+    <span class="text-xs px-2 py-0.5 rounded bg-[var(--color-accent-light)] text-[var(--color-accent)]">{p.status[lang]}</span>
+    <h1 class="font-serif text-3xl font-semibold mt-3 mb-2">{p.name}</h1>
+    <p class="text-[var(--color-muted)]">{p.tagline[lang]}</p>
+  </header>
+  <p class="max-w-2xl leading-relaxed mb-8">{p.description[lang]}</p>
+
+  <h2 class="font-serif font-semibold text-lg mb-3">{ui.features[lang]}</h2>
+  <ul class="list-disc pl-5 space-y-1.5 max-w-2xl mb-6">
+    {p.features[lang].map((f) => <li>{f}</li>)}
+  </ul>
+  <div class="flex flex-wrap gap-1.5 mb-10">
+    {p.stack.map((s) => <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--color-surface)] text-[var(--color-muted)]">{s}</span>)}
+  </div>
+
+  <h2 class="font-serif font-semibold text-lg mb-3">{ui.screens[lang]}</h2>
+  <div class="space-y-5">
+    {p.shots.map((s) => (
+      <figure>
+        <img src={`${base}/img/${s.src}`} alt={s.alt[lang]} class="w-full rounded-lg border border-[var(--color-border)]" loading="lazy" />
+        <figcaption class="text-xs text-[var(--color-muted)] mt-2">{s.alt[lang]}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="text-xs text-[var(--color-muted)] mt-6">{ui.closed[lang]}</p>
+</Layout>
